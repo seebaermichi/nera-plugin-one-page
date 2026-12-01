@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-01
+
+For a site on Node.js 22.12 or later whose `config/one-page.yaml` (if it has one) holds only the documented keys, no action is needed on upgrade: the pages the plugin builds are the same as in 3.0.2, with one difference in the HTML source that no browser shows (an apostrophe in a wrapper attribute value, under Changed). Three cases need a look, each described below:
+
+-   a build whose config folder is not `config/` (under Added),
+-   a mistake in `config/one-page.yaml` that went unnoticed so far, which the build log now names (under Added),
+-   a script that matches the old warning prefix `⚠️ one-page:` in the build log (under Changed).
+
+### Added
+
+-   Config checks: an unknown key in `config/one-page.yaml` (`property:`, also a name every JavaScript object inherits such as `constructor:`), a property name that is no text (`property_name: 5`) or an empty or blank string (`order_property: ""`), and a file whose top level is no mapping each print a warning naming the file, and the default applies: `⚠️ plugin-one-page: config/one-page.yaml: invalid property_name 5, using "add_to_page"`. Before, all of these were silent, and a number or a blank string was taken as the property name as it stood. To leave a key unset without a warning, remove it or leave its value empty (`property_name:`).
+-   `config/one-page.yaml` is read from the config folder as Nera passes it to the plugin (`app.folders.config`), `config/` by default. The plugin used to read `config/` only. In a build whose config folder is another one, a `one-page.yaml` left in `config/` is no longer found and the defaults apply; move the file into the config folder the build uses.
+-   The warning about `content_wrapper_attributes` that are neither a list nor a mapping names the page, and the property under the name `config/one-page.yaml` gives it: `⚠️ plugin-one-page: /service.html: ignoring content_wrapper_attributes of type string — expected a list or a mapping`. It did not say which page.
+-   README: installation with `nera add one-page`, a key table for `config/one-page.yaml`, the sections "Warnings" and "Known limitations".
+
+### Changed
+
+-   Warnings go through the shared Nera logger and name the plugin as every Nera plugin does:
+
+    ```text
+    before  ⚠️ one-page: no page has href "index.html" — 1 section(s) targeting it were not merged. …
+    after   ⚠️ plugin-one-page: no page has href "index.html" — 1 section(s) targeting it were not merged. …
+    ```
+
+    A script that matches the old prefix in the build log needs the new one.
+-   An apostrophe in a wrapper attribute value is written as `&#39;` (`title: it's` gives `title="it&#39;s"`, was `title="it's"`). The value a browser, a stylesheet or a script reads is the same; only the HTML source differs. The escaping is now the one every Nera plugin uses; `&`, `<`, `>` and `"` are escaped as before.
+-   A property name in `config/one-page.yaml` is trimmed: `property_name: " merge_into "` reads `merge_into`.
+-   Requires Node.js 22.12.0 or later (`engines` was `>=20.18.1`). This documents the real floor: `@nera-static/core`, which the plugin runs in, requires it since 4.17.0. `@nera-static/plugin-utils` is `^1.10.0` (was `^1.4.0`).
+-   The package entry exports only the hook `getMetaData`; the logic lives in `src/`. The hook hands back a page nothing is merged into as the object it received, and keeps every key of a target page (it returned new objects with `meta` and `content` only). Nera's pages have exactly these two keys.
+-   README follows the outline every Nera plugin README uses; the Author and Links sections are gone.
+-   `package.json`: the generic keyword `plugin` is gone.
+-   This file: the entries of 2.0.0 to 3.0.1 use the Keep a Changelog groups only; their wording is kept.
+-   Internal: the tests use `@nera-static/test-utils` and build a site through `@nera-static/core`, and `npm run lint` runs `nera-stan`. `npm test` now runs the suite once; `npm run test:watch` watches.
+
+### Fixed
+
+-   An `add_to_page` that is the name of something every JavaScript object inherits (`toString`, `constructor`) no longer stops the build with `grouped[section.target].push is not a function`. It is reported like any other target no page has.
+
 ## [3.0.2] - 2026-10-08
 
 ### Fixed
@@ -15,6 +53,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     (`theme/views/pages/default.pug`).
 
 ## [3.0.1] - 2026-07-22
+
+No action needed on upgrade from 3.0.0. If you are coming from 2.x, the
+migration note under 3.0.0 below still applies unchanged.
 
 ### Changed
 
@@ -27,11 +68,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     README's Generated Output block and diffing it byte-for-byte
 -   minimum `@nera-static/plugin-utils` raised to `^1.4.0`, which is where
     `slugify` was added
-
-### Notes
-
-No action needed on upgrade from 3.0.0. If you are coming from 2.x, the
-migration note under 3.0.0 below still applies unchanged.
 
 ## [3.0.0] - 2026-07-22
 
@@ -116,6 +152,11 @@ never working. It is a warning only — nothing that built before fails now.
 
 ## [2.0.2] - 2026-07-20
 
+Backward-compatible with v2.0.1 in behaviour. The one thing to check is
+**Node 18**: if you are still on it, this plugin never actually worked, and the
+release now says so in `engines` rather than failing at runtime. Upgrade to
+Node 20.18.1 or later.
+
 ### Fixed
 
 -   **`cheerio` is now declared as a runtime dependency.** It was in
@@ -150,13 +191,6 @@ never working. It is a warning only — nothing that built before fails now.
     been — this plugin transforms page content and ships no templates. Nothing a
     consumer receives changes
 
-### Migration Guide
-
-Backward-compatible with v2.0.1 in behaviour. The one thing to check is
-**Node 18**: if you are still on it, this plugin never actually worked, and the
-release now says so in `engines` rather than failing at runtime. Upgrade to
-Node 20.18.1 or later.
-
 ## [2.0.1] - 2024-12-27
 
 ### Added
@@ -169,9 +203,6 @@ Node 20.18.1 or later.
 -   Updated @nera-static/plugin-utils to v1.1.0 for improved compatibility
 -   Improved package.json metadata and repository references
 -   Enhanced README.md with better examples and documentation
-
-### Technical Details
-
 -   Maintains stable API with `getMetaData()` function
 -   Full compatibility with Nera v4.1.0 static site generator
 -   Zero breaking changes from previous version
@@ -188,18 +219,12 @@ Node 20.18.1 or later.
 -   Custom wrapper tags and attributes per section
 -   Flexible ordering system for merged content
 -   Comprehensive test coverage
-
-### Features
-
 -   Merge content via `add_to_page` frontmatter property
 -   Auto-generate anchors from H1 headings or custom IDs
 -   Section wrapper customization with tags and attributes
 -   Order control with `add_to_page_order` property
 -   Full YAML configuration support
 -   Integration with @nera-static/plugin-utils
-
-### Dependencies
-
 -   Node.js >=18 support
 -   ES modules architecture
 -   Modern development tooling (Vitest, ESLint, Husky)

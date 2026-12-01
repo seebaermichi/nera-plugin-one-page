@@ -1,6 +1,6 @@
 {
     "name": "@nera-static/plugin-one-page",
-    "version": "3.0.2",
+    "version": "3.1.0",
     "description": "A plugin for Nera static site generator to merge content from multiple markdown pages into single output pages. Perfect for landing pages and one-page layouts.",
     "main": "index.js",
     "type": "module",
@@ -57,11 +57,5 @@
         "@nera-static/test-utils": "^1.1.0",
         "husky": "^9.1.7",
         "vitest": "^5.0.0"
-    },
-    "nera-stan": {
-        "skip": {
-            "structure/changelog-format": "temporary while the stage-3 migration runs: step 3 rewrites the README to the outline and the CHANGELOG groups and removes this entry",
-            "structure/readme-outline": "temporary while the stage-3 migration runs: step 3 rewrites the README to the outline and the CHANGELOG groups and removes this entry"
-        }
     }
 }
