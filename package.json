@@ -16,6 +16,7 @@
     "files": [
         "config",
         "index.js",
+        "src",
         "CHANGELOG.md"
     ],
     "keywords": [
@@ -59,12 +60,6 @@
     },
     "nera-stan": {
         "skip": {
-            "nera/hook-shape": "temporary while the stage-3 migration runs: step 2 moves the logic into src/ behind a hooks-only index.js on the shared helpers, puts the tests on @nera-static/test-utils and removes this entry",
-            "nera/shared-logger": "temporary while the stage-3 migration runs: step 2 moves the logic into src/ behind a hooks-only index.js on the shared helpers, puts the tests on @nera-static/test-utils and removes this entry",
-            "nera/no-local-helper": "temporary while the stage-3 migration runs: step 2 moves the logic into src/ behind a hooks-only index.js on the shared helpers, puts the tests on @nera-static/test-utils and removes this entry",
-            "nera/test-no-chdir": "temporary while the stage-3 migration runs: step 2 moves the logic into src/ behind a hooks-only index.js on the shared helpers, puts the tests on @nera-static/test-utils and removes this entry",
-            "structure/plugin-tree": "temporary while the stage-3 migration runs: step 2 moves the logic into src/ behind a hooks-only index.js on the shared helpers, puts the tests on @nera-static/test-utils and removes this entry",
-            "@stylistic/max-len": "temporary while the stage-3 migration runs: step 2 moves the logic into src/ behind a hooks-only index.js on the shared helpers, puts the tests on @nera-static/test-utils and removes this entry",
             "structure/changelog-format": "temporary while the stage-3 migration runs: step 3 rewrites the README to the outline and the CHANGELOG groups and removes this entry",
             "structure/readme-outline": "temporary while the stage-3 migration runs: step 3 rewrites the README to the outline and the CHANGELOG groups and removes this entry"
         }
