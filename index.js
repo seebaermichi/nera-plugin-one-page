@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 import { load } from 'cheerio'
 import { getConfig, slugify } from '@nera-static/plugin-utils'
 
@@ -52,7 +52,7 @@ function normalizeWrapperAttrs(attrs) {
     }
 
     console.warn(
-        `⚠️ one-page: ignoring content_wrapper_attributes of type ${typeof attrs} — expected a list or a mapping`
+        `⚠️ one-page: ignoring content_wrapper_attributes of type ${typeof attrs} — expected a list or a mapping`,
     )
 
     return []
@@ -100,7 +100,7 @@ function buildWrapper(tag, attrs = []) {
     const attrString = attrs
         .map(
             ({ attribute, value }) =>
-                `${attribute}="${escapeAttributeValue(value)}"`
+                `${attribute}="${escapeAttributeValue(value)}"`,
         )
         .join(' ')
     const open = attrString ? `<${tag} ${attrString}>` : `<${tag}>`
@@ -114,7 +114,7 @@ function buildMergedContent(content, sections = []) {
             const anchorTag = anchorId ? `<a id="${anchorId}"></a>\n` : ''
             const { open, close } = buildWrapper(
                 section.wrapperTag,
-                section.wrapperAttrs
+                section.wrapperAttrs,
             )
 
             return `${open}\n${anchorTag}${section.content}\n${close}`
@@ -152,7 +152,7 @@ export function getMetaData(data) {
     for (const target of Object.keys(grouped)) {
         if (!hrefs.has(target)) {
             console.warn(
-                `⚠️ one-page: no page has href "${target}" — ${grouped[target].length} section(s) targeting it were not merged. \`${settings.nameProp}\` must match a page's href exactly, e.g. "/index.html" for pages/index.md`
+                `⚠️ one-page: no page has href "${target}" — ${grouped[target].length} section(s) targeting it were not merged. \`${settings.nameProp}\` must match a page's href exactly, e.g. "/index.html" for pages/index.md`,
             )
         }
     }

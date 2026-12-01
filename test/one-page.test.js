@@ -8,9 +8,9 @@ import {
     vi,
 } from 'vitest'
 import { getMetaData } from '../index.js'
-import fs from 'fs'
-import path from 'path'
-import os from 'os'
+import fs from 'node:fs'
+import path from 'node:path'
+import os from 'node:os'
 
 // The suite runs in a temp cwd and restores the original in afterAll. The
 // previous version chdir'd and never came back, which can pollute sibling test
@@ -109,7 +109,7 @@ describe('OnePagePlugin', () => {
                         content: '<h1>Foo</h1>\nFoo content',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain('<section>')
@@ -130,7 +130,7 @@ describe('OnePagePlugin', () => {
                         content: 'This has no h1 at all.',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).not.toContain('<a id=')
@@ -142,7 +142,7 @@ describe('OnePagePlugin', () => {
         const indexPage = indexOf(getMetaData({ pagesData: SAMPLE_PAGES }))
 
         expect(indexPage.content.indexOf('Index content')).toBeLessThan(
-            indexPage.content.indexOf('About content')
+            indexPage.content.indexOf('About content'),
         )
         expect(indexPage.content.startsWith('<h1>Welcome</h1>')).toBe(true)
     })
@@ -169,7 +169,7 @@ describe('anchor id generation', () => {
                         content,
                     },
                 ],
-            })
+            }),
         )
         const match = indexPage.content.match(/<a id="([^"]*)"><\/a>/)
         return match ? match[1] : null
@@ -213,7 +213,7 @@ describe('anchor id generation', () => {
                         content: '<h1>Ignored</h1>',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain('<a id="Über_uns"></a>')
@@ -287,7 +287,7 @@ describe('configuration', () => {
                 'anchor_id_property: slug',
                 'content_wrapper_tag_property: wrapper',
                 'content_wrapper_attributes_property: wrapper_attrs',
-            ].join('\n')
+            ].join('\n'),
         )
 
         const indexPage = indexOf(
@@ -308,7 +308,7 @@ describe('configuration', () => {
                         content: '<h1>Custom</h1>',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain('<article class="custom">')
@@ -330,7 +330,7 @@ describe('configuration', () => {
                         content: '<h1>Ignored</h1>',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toBe('Main')
@@ -352,7 +352,7 @@ describe('configuration', () => {
                         content: '<h1>Baz</h1>\nBaz content',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain('<section>')
@@ -408,11 +408,11 @@ describe('malformed input', () => {
                         content: '<h1>M</h1>',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain(
-            '<section class="hero" data-role="banner">'
+            '<section class="hero" data-role="banner">',
         )
     })
 
@@ -430,7 +430,7 @@ describe('malformed input', () => {
                         content: '<h1>S</h1>',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain('<section>')
@@ -453,7 +453,7 @@ describe('malformed input', () => {
                         content: '<h1>P</h1>',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain('<section id="kept">')
@@ -475,11 +475,11 @@ describe('malformed input', () => {
                         content: '<h1>Q</h1>',
                     },
                 ],
-            })
+            }),
         )
 
         expect(indexPage.content).toContain(
-            '<section title="a &quot;quoted&quot; value">'
+            '<section title="a &quot;quoted&quot; value">',
         )
     })
 })
