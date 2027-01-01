@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.1] - 2027-01-01
+
+### Changed
+
+-   The `<h1>` of a section, the source of its anchor, is read with `parse5`, through `@nera-static/plugin-utils/dom` (`^1.20.0`), instead of `cheerio`, whose current release depends on a vulnerable `domutils`. The built pages are unchanged.
+
 ## [3.1.0] - 2026-12-01
 
 For a site on Node.js 22.12 or later whose `config/one-page.yaml` (if it has one) holds only the documented keys, no action is needed on upgrade: the pages the plugin builds are the same as in 3.0.2, with one difference in the HTML source that no browser shows (an apostrophe in a wrapper attribute value, under Changed). Three cases need a look, each described below:

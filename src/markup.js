@@ -2,8 +2,8 @@
 // content, inside an optional wrapper element. Anchor ids and wrapper markup
 // are the plugin's public contract: visitors link to the anchors and sites
 // style the wrappers.
-import { load } from 'cheerio'
 import { slugify } from '@nera-static/plugin-utils'
+import { elementsIn, parseFragment, textContentOf } from '@nera-static/plugin-utils/dom'
 import { escapeHtml } from '@nera-static/plugin-utils/html'
 
 /**
@@ -19,10 +19,11 @@ import { escapeHtml } from '@nera-static/plugin-utils/html'
 export function anchorId(content, explicit) {
     if (explicit) return explicit
 
-    const heading = load(content)('h1').first().text().trim()
-    if (!heading) return null
+    const heading = elementsIn(parseFragment(content)).find((element) => element.tagName === 'h1')
+    const text = heading ? textContentOf(heading).trim() : ''
+    if (!text) return null
 
-    return slugify(heading) || null
+    return slugify(text) || null
 }
 
 /**

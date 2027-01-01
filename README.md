@@ -246,7 +246,7 @@ The first names a target no page has (see [above](#add_to_page-must-match-the-ta
 
 -   **Nera**: 4.x. The plugin uses the `getMetaData` hook only and ships no templates, so it needs no particular 4.x release.
 -   **Node.js**: 22.12.0 or later, which `@nera-static/core` requires since 4.17.0.
--   **`@nera-static/plugin-utils`**: `^1.10.0`, which brings the shared config reader, logger and escaping, and `slugify()`, the anchor slug rule.
+-   **`@nera-static/plugin-utils`**: `^1.20.0`, which brings the shared config reader, logger, escaping and HTML helpers, and `slugify()`, the anchor slug rule.
 -   **Plugin order**: plugins run in the order `start:` → alphabetical → `end:` from `config/plugin-order.yaml`. The sections are merged with the content they have when this plugin runs.
 
 ## 🧪 Development
